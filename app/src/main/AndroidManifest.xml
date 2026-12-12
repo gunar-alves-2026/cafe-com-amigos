@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Acesso à internet para chamar a API -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android 13+: precisa pedir ao usuário para mostrar notificações -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!--
+        usesCleartextTraffic="true": permite HTTP sem HTTPS.
+        Necessário porque a API roda localmente (http://10.0.2.2:8080).
+    -->
+    <application
+        android:name=".CafeApp"
+        android:allowBackup="true"
+        android:icon="@drawable/ic_cafe"
+        android:label="Café com Amigos"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:usesCleartextTraffic="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
