@@ -1,0 +1,12 @@
+<configuration>
+    <!-- Mostra só mensagens importantes no console (cada requisição aparece como INFO) -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss} %-5level %msg%n</pattern>
+        </encoder>
+    </appender>
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+    <logger name="io.netty" level="WARN"/>
+</configuration>
