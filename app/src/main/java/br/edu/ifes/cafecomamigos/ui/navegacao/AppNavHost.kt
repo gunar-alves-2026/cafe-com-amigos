@@ -71,11 +71,12 @@ fun AppNavHost() {
                 viewModel = carrinho,
                 onVoltar = { navController.navigateUp() },
                 onPedidoEnviado = {
-                    // Tira o carrinho da pilha: o "voltar" em Meus pedidos leva ao Cardápio
-                    navController.navigate(Rotas.PEDIDOS) {
-                        popUpTo(Rotas.CARDAPIO)
-                        launchSingleTop = true
-                    }
+                    // 1) Tira o carrinho da pilha, voltando ao Cardápio.
+                    // 2) Abre "Meus pedidos" como ABA (igual à barra inferior).
+                    // Antes, "Meus pedidos" ficava empilhado em cima do Cardápio e,
+                    // ao tocar na aba Cardápio depois, o app reabria "Meus pedidos".
+                    navController.popBackStack(Rotas.CARDAPIO, inclusive = false)
+                    navController.irParaAba(Rotas.PEDIDOS)
                 },
             )
         }
