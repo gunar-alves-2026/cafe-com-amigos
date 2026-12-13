@@ -24,6 +24,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import br.edu.ifes.cafecomamigos.data.model.Categoria
@@ -38,6 +39,7 @@ fun NovoProdutoTela(
     onVoltar: () -> Unit,
 ) {
     val contexto = LocalContext.current
+    val foco = LocalFocusManager.current
     val snackbar = remember { SnackbarHostState() }
     val envio = viewModel.envio
 
@@ -111,7 +113,10 @@ fun NovoProdutoTela(
             }
 
             Button(
-                onClick = viewModel::salvar,
+                onClick = {
+                    foco.clearFocus() // fecha o teclado
+                    viewModel.salvar()
+                },
                 enabled = envio != EstadoEnvio.Enviando,
                 modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
             ) {

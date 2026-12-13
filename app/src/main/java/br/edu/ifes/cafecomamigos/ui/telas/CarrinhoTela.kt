@@ -37,6 +37,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.foundation.text.KeyboardOptions
@@ -58,6 +59,7 @@ fun CarrinhoTela(
 ) {
     val itens by viewModel.itens.collectAsStateWithLifecycle()
     val contexto = LocalContext.current
+    val foco = LocalFocusManager.current // usado para fechar o teclado
     val snackbar = remember { SnackbarHostState() }
     val envio = viewModel.envio
 
@@ -153,6 +155,7 @@ fun CarrinhoTela(
                     Button(
                         enabled = envio != EstadoEnvio.Enviando,
                         onClick = {
+                            foco.clearFocus() // fecha o teclado antes de enviar
                             if (!viewModel.validar()) return@Button
                             val precisaPedir = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                                 !NotificacaoPedido.temPermissao(contexto)

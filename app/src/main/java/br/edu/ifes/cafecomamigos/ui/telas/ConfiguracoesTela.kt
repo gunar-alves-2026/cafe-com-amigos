@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import br.edu.ifes.cafecomamigos.ui.componentes.TelaPadrao
@@ -33,6 +34,7 @@ fun ConfiguracoesTela(
     barraInferior: @Composable () -> Unit,
 ) {
     val snackbar = remember { SnackbarHostState() }
+    val foco = LocalFocusManager.current
 
     LaunchedEffect(viewModel.mensagem) {
         viewModel.mensagem?.let {
@@ -66,7 +68,13 @@ fun ConfiguracoesTela(
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                 modifier = Modifier.fillMaxWidth(),
             )
-            Button(onClick = viewModel::salvar, modifier = Modifier.fillMaxWidth()) {
+            Button(
+                onClick = {
+                    foco.clearFocus() // fecha o teclado
+                    viewModel.salvar()
+                },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
                 Text("Salvar")
             }
             OutlinedButton(
